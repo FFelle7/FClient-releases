@@ -434,7 +434,7 @@ mod tests {
         assert_eq!(seen, [("Good", None), ("A old", Some("Minecraft 1.16.1")), ("Forge", Some("needs Fabric"))]);
         let found = Found { channel: &STABLE, prism: Some(app), modrinth: None };
         let at = |id: &str| found.mods(&Target::Prism { instance: id.into() });
-        assert_eq!(at("Good"), Some(root.join(r"Good\minecraft\mods")));
+        assert_eq!(at("Good"), Some(root.join("Good").join("minecraft").join("mods")));
         assert_eq!(at("Forge"), None, "blocked profiles can't be installed to");
         assert_eq!(at(r"..\Good"), None);
     }

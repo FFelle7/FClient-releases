@@ -725,7 +725,11 @@ mod tests {
 
     #[test]
     fn a_full_disk_is_explained() {
-        for code in [112, 39] { // ERROR_DISK_FULL and ERROR_HANDLE_DISK_FULL
+        #[cfg(windows)]
+        let codes = [112, 39]; // ERROR_DISK_FULL and ERROR_HANDLE_DISK_FULL
+        #[cfg(target_os = "macos")]
+        let codes = [28]; // ENOSPC
+        for code in codes {
             assert_eq!(file_error(std::io::Error::from_raw_os_error(code)), DISK_FULL);
         }
         assert!(!file_error(std::io::Error::from_raw_os_error(5)).contains("full"));

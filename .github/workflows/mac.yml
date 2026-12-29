@@ -1,4 +1,4 @@
-name: Mac preview regression and folder test
+name: Verify public DMG and native install
 on:
   push:
     branches: [preview-build-v11]
@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   mac:
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -16,6 +16,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
+          curl --fail --location --retry 3 https://fclient.felle.workers.dev/test-files/FClient-macOS-Preview.dmg -o "$RUNNER_TEMP/preview.dmg"
+          echo "5fd865cf1b218274b85c51fb718848276471991c8e853ea264aa9df11a268ec8  $RUNNER_TEMP/preview.dmg" | shasum -a 256 -c -
+          hdiutil verify "$RUNNER_TEMP/preview.dmg"
+          hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/mounted" "$RUNNER_TEMP/preview.dmg"
+          app="$RUNNER_TEMP/mounted/FClient Launcher.app"
+          codesign --verify --strict --verbose=2 "$app"
+          lipo "$app/Contents/MacOS/FClient-Launcher" -verify_arch arm64 x86_64
+          "$app/Contents/MacOS/FClient-Launcher" --verify-release "$FCLIENT_VERIFY_JAR"
+          hdiutil detach "$RUNNER_TEMP/mounted"
           rustup toolchain install 1.100.1 --profile minimal
           rustup default 1.100.1
           rustup target add aarch64-apple-darwin x86_64-apple-darwin
