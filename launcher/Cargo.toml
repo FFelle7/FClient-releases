@@ -1,0 +1,41 @@
+[package]
+name = "fclient-launcher"
+version = "1.0.1"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+description = "Sets up FClient in the Minecraft Launcher"
+
+[[bin]]
+name = "FClient-Launcher"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.38"
+ureq = { version = "3", default-features = false, features = ["native-tls", "json", "gzip"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+base64 = "0.23"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+zip = { version = "4.6", default-features = false, features = ["deflate-flate2"] }
+rfd = { version = "0.18", default-features = false }
+ed25519-dalek = "2.2.0"
+
+[target.'cfg(windows)'.dependencies]
+mslnk = "0.1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "libc", "NSRunningApplication"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSURL"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

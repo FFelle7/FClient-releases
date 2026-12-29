@@ -1,0 +1,1300 @@
+{
+ "_note": "Shared by Python and Java. Checked from top to bottom: the first match is the main diagnosis. Patterns are case-insensitive and multiline. healthy means the finding is normal. generic findings are left out of the list of other problems.",
+ "unknown": {
+  "issue": "I could not find a known problem in this text",
+  "cause": "It may be cut off, or it may not be a Minecraft log.",
+  "steps": [
+   "Send the newest file from the crash-reports folder if there is one.",
+   "Otherwise send logs/latest.log from the FClient game folder, before you start the game again.",
+   "Look for a file starting with hs_err_pid in the game folder too."
+  ]
+ },
+ "no_crash": {
+  "issue": "No crash found in this log",
+  "cause": "The game started and nothing in this log matches a known problem.",
+  "steps": [
+   "If the game did crash, send the newest file from the crash-reports folder instead.",
+   "Also look for a file starting with hs_err_pid in the game folder."
+  ]
+ },
+ "icons": {
+  "critical": "🟥",
+  "high": "🟧",
+  "medium": "🟨",
+  "low": "🟦",
+  "info": "⬜",
+  "none": "⬜"
+ },
+ "safe_mode_help": "Safe mode turns off FClient's optional performance features for one start. In the Minecraft Launcher open Installations, FClient, Edit, More Options, and add this at the end of JVM Arguments. Remove it afterwards.",
+ "started": "Loading Minecraft \\S+ with Fabric Loader|Using graphics backend|\\(Minecraft\\) Setting user",
+ "environment": [
+  [
+   "minecraft",
+   "Loading Minecraft (\\d[\\w.+-]*)|Minecraft Version: (\\d[\\w.+-]*)"
+  ],
+  [
+   "loader",
+   "with Fabric Loader (\\d[\\w.+-]*)|fabricloader:? (?:Fabric Loader )?(\\d[\\w.+-]*)"
+  ],
+  [
+   "fclient",
+   "^\\s*-? ?fclient:? (?:FClient )?(\\d[\\w.+-]*)"
+  ],
+  [
+   "sodium",
+   "^\\s*-? ?sodium:? (?:Sodium )?(\\d[\\w.+-]*)"
+  ],
+  [
+   "iris",
+   "^\\s*-? ?iris:? (?:Iris )?(\\d[\\w.+-]*)"
+  ],
+  [
+   "java",
+   "^\\s*- java (\\d[\\w.+-]*)|Java Version: (\\d[\\w.+-]*)"
+  ],
+  [
+   "renderer",
+   "Using graphics backend (\\w+), using drivers: ([^\\n]+)"
+  ],
+  [
+   "gpu",
+   "Graphics card #0 name: ([^\\n]+)|Using graphics device: ([^\\n]+)"
+  ]
+ ],
+ "signatures": [
+  {
+   "id": "java_bad_option",
+   "severity": "critical",
+   "issue": "Java does not understand one of the launch options",
+   "cause": "The game is starting with an older Java, or a launch option has a typing mistake. FClient's options need Java 25.",
+   "steps": [
+    "In the Minecraft Launcher open Installations, choose FClient, Edit, More Options.",
+    "Clear the Java Executable box so the launcher uses its own Java 25.",
+    "Open FClient Launcher. Choose Install & open launcher or Update & open launcher to repair the profile and mods. Press Play in the Minecraft Launcher."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Unrecognized VM option",
+    "^Unrecognized option: ",
+    "Conflicting collector combinations"
+   ],
+   "details": {
+    "option": "Unrecognized (?:VM )?option:? '?([\\w:+=.-]+)"
+   }
+  },
+  {
+   "id": "java_too_old",
+   "severity": "critical",
+   "issue": "The game is running on the wrong Java version",
+   "cause": "Minecraft 26.3 and FClient need Java 25. This launch used an older one.",
+   "steps": [
+    "In the Minecraft Launcher open Installations, choose FClient, Edit, More Options.",
+    "Clear the Java Executable box so the launcher uses its own Java 25.",
+    "In another launcher, choose Java 25 in the settings for this instance.",
+    "Start the game again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "UnsupportedClassVersionError",
+    "compiled by a more recent version of the Java Runtime",
+    "requires [^\\n]{1,80} of (?:'[^'\\n]*' \\()?java\\)?,[^\\n]{0,60}but only the wrong versions? (?:is|are) present"
+   ]
+  },
+  {
+   "id": "heap_too_big",
+   "severity": "critical",
+   "issue": "Java could not reserve the memory it was told to use",
+   "cause": "The memory setting is higher than this computer can give right now, or Java is the 32-bit version.",
+   "steps": [
+    "Open the FClient Launcher and choose a lower memory setting. 4 GB suits most computers with 8 GB of RAM.",
+    "Close browsers and other games, then try again.",
+    "If you chose your own Java, make sure it is the 64-bit version of Java 25."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Could not reserve enough space for",
+    "Invalid maximum heap size",
+    "Initial heap size set to a larger value",
+    "Too small maximum heap"
+   ]
+  },
+  {
+   "id": "fabric_api_missing",
+   "severity": "critical",
+   "issue": "Fabric API is missing",
+   "cause": "FClient and most Fabric mods need Fabric API in the mods folder.",
+   "steps": [
+    "Open FClient Launcher. Choose Install & open launcher or Update & open launcher to repair the profile and mods. Press Play in the Minecraft Launcher.",
+    "If you add mods by hand, download Fabric API for your Minecraft version from Modrinth and put it in the mods folder.",
+    "Start the game again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "requires [^\\n]{1,120}? of (?:mod )?(?:'Fabric API' \\()?fabric(?:-api)?\\)?, which is missing"
+   ],
+   "details": {
+    "mod": "Mod '[^'\\n]*' \\(([\\w-]+)\\)"
+   }
+  },
+  {
+   "id": "minecraft_version_mismatch",
+   "severity": "critical",
+   "issue": "A mod is made for another Minecraft version",
+   "cause": "At least one mod in the mods folder does not support the Minecraft version you started.",
+   "steps": [
+    "Look for the mod named in the report below.",
+    "Download the version of that mod made for your Minecraft version, or remove the mod.",
+    "Keep only one copy of each mod in the mods folder, then start the game again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "requires [^\\n]{1,120}? of (?:mod )?(?:'Minecraft' \\()?minecraft\\)?,[^\\n]{0,60}but only the wrong versions? (?:is|are) present"
+   ],
+   "details": {
+    "mod": "Mod '[^'\\n]*' \\(([\\w-]+)\\)"
+   }
+  },
+  {
+   "id": "loader_too_old",
+   "severity": "critical",
+   "issue": "Fabric Loader is too old",
+   "cause": "A mod needs a newer Fabric Loader. FClient needs 0.20.1 or later.",
+   "steps": [
+    "Open FClient Launcher. Choose Install & open launcher or Update & open launcher to repair the profile and mods. Press Play in the Minecraft Launcher.",
+    "In another launcher, open the instance settings and update Fabric Loader to 0.20.1 or later.",
+    "Start the FClient profile, not an older Fabric profile."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "requires [^\\n]{1,120}? of (?:mod )?(?:'Fabric Loader' \\()?fabricloader\\)?,[^\\n]{0,60}but only the wrong versions? (?:is|are) present"
+   ],
+   "details": {
+    "mod": "Mod '[^'\\n]*' \\(([\\w-]+)\\)"
+   }
+  },
+  {
+   "id": "iris_sodium_mismatch",
+   "severity": "critical",
+   "issue": "Iris and Sodium versions do not match",
+   "cause": "Each Iris release works only with certain Sodium versions, and the two in the mods folder do not fit together.",
+   "steps": [
+    "Remove Iris and Sodium from the mods folder.",
+    "Open FClient Launcher. Choose Install & open launcher or Update & open launcher to repair the profile and mods. Press Play in the Minecraft Launcher.",
+    "Download the Iris release for your Minecraft version from Modrinth. Its page lists the Sodium version it needs."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "\\(?iris\\)?[^\\n]{0,80}(?:requires|is incompatible with)[^\\n]{1,120}\\(?sodium\\)?,",
+    "\\(?sodium\\)?[^\\n]{0,80}(?:requires|is incompatible with)[^\\n]{1,120}\\(?iris\\)?,"
+   ]
+  },
+  {
+   "id": "mod_dependency_missing",
+   "severity": "critical",
+   "issue": "A mod needs another mod that is not installed",
+   "cause": "One of the mods depends on a library or mod that is missing from the mods folder.",
+   "steps": [
+    "Find the missing mod named in the report below.",
+    "Download it for Fabric and your Minecraft version from Modrinth, then put it in the mods folder.",
+    "If you do not need the mod that asks for it, remove that mod instead."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "requires [^\\n]{1,160}, which is missing!"
+   ],
+   "details": {
+    "mod": "Mod '[^'\\n]*' \\(([\\w-]+)\\)",
+    "needs": "requires [^\\n]{1,120}? of (?:mod )?(?:'[^'\\n]*' \\()?([\\w-]+)\\)?, (?:which is missing|but only)"
+   }
+  },
+  {
+   "id": "mod_dependency_version",
+   "severity": "critical",
+   "issue": "A mod needs a different version of another mod",
+   "cause": "Two mods are installed, but one of them is too old or too new for the other.",
+   "steps": [
+    "Find the two mods named in the report below.",
+    "Update both from Modrinth, choosing files for your Minecraft version.",
+    "If no matching versions exist yet, remove the mod that complains."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "requires [^\\n]{1,160}[^\\n]{0,60}but only the wrong versions? (?:is|are) present"
+   ],
+   "details": {
+    "mod": "Mod '[^'\\n]*' \\(([\\w-]+)\\)",
+    "needs": "requires [^\\n]{1,120}? of (?:mod )?(?:'[^'\\n]*' \\()?([\\w-]+)\\)?, (?:which is missing|but only)"
+   }
+  },
+  {
+   "id": "mod_conflict",
+   "severity": "critical",
+   "issue": "Two installed mods do not work together",
+   "cause": "The author of one mod has marked the other as incompatible, so Fabric stops the game before it starts.",
+   "steps": [
+    "Find the two mods named in the report below.",
+    "Update both and try again.",
+    "If the message stays, remove one of them."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "is incompatible with [^\\n]{1,200}conflicting versions? (?:is|are) present"
+   ],
+   "details": {
+    "mod": "Mod '[^'\\n]*' \\(([\\w-]+)\\)"
+   }
+  },
+  {
+   "id": "duplicate_mods",
+   "severity": "critical",
+   "issue": "The same mod is installed twice",
+   "cause": "There are two copies of one mod in the mods folder, often an old version left behind after an update.",
+   "steps": [
+    "Open the mods folder and look for two files of the mod named below.",
+    "Keep the newest file and delete the other.",
+    "Start the game again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "ModResolutionException: duplicate mod ",
+    "DuplicateModsFoundException"
+   ],
+   "details": {
+    "mod": "duplicate mod ([\\w-]+)"
+   }
+  },
+  {
+   "id": "corrupt_jar",
+   "severity": "critical",
+   "issue": "A mod file is damaged",
+   "cause": "A file in the mods folder is incomplete, usually because a download stopped halfway or the disk was full.",
+   "steps": [
+    "Delete the file named in the report below from the mods folder.",
+    "Download it again. For FClient, Fabric API or Sodium, run the FClient Launcher instead.",
+    "If new downloads also break, check free disk space and your antivirus."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Error analyzing [^\\n]{1,400}(?:ZipException|EOFException|ParseMetadataException|JsonSyntaxException|MalformedJsonException)",
+    "zip END header not found",
+    "invalid (?:LOC|CEN) header",
+    "error in opening zip file",
+    "Invalid or corrupt jarfile"
+   ],
+   "details": {
+    "file": "([\\w.+-]+\\.jar)\\b"
+   }
+  },
+  {
+   "id": "sodium_driver_too_old",
+   "severity": "critical",
+   "issue": "The graphics driver is too old for Sodium",
+   "cause": "Sodium stopped the game because this driver version is known to crash.",
+   "steps": [
+    "Update the graphics driver from the maker's own site (nvidia.com, amd.com or intel.com), then restart the computer.",
+    "On a laptop with two graphics chips, update both drivers.",
+    "Start the game again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "currently installed (?:Intel|NVIDIA|AMD)?[^\\n]{0,20}Graphics Driver is not compatible",
+    "Sodium Renderer - Unsupported Driver"
+   ],
+   "details": {
+    "installed": "Installed version: ([\\d.]+)",
+    "required": "Required version: ([\\d.]+)"
+   }
+  },
+  {
+   "id": "sodium_lwjgl",
+   "severity": "critical",
+   "issue": "The launcher uses a different LWJGL than Sodium expects",
+   "cause": "LWJGL is the library Minecraft draws with. Some launchers let you replace it, and Sodium only accepts the normal version.",
+   "steps": [
+    "In your launcher, open the version settings for this instance and set LWJGL back to the default.",
+    "Remove mods or launch options that replace LWJGL.",
+    "Or start the game through the FClient Launcher, which uses the normal version."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Sodium Renderer - Unsupported LWJGL"
+   ]
+  },
+  {
+   "id": "asus_gpu_tweak",
+   "severity": "high",
+   "issue": "ASUS GPU Tweak III is crashing the game",
+   "cause": "Its overlay places itself inside Minecraft and is known to break it.",
+   "steps": [
+    "Close ASUS GPU Tweak III completely, including the icon near the clock.",
+    "Turn off its overlay, or uninstall it if it keeps starting with Windows.",
+    "Start the game again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "ASUS GPU Tweak III is not compatible"
+   ]
+  },
+  {
+   "id": "rivatuner",
+   "severity": "high",
+   "issue": "RivaTuner is not compatible with this game version",
+   "cause": "RivaTuner Statistics Server, which comes with MSI Afterburner, draws inside the game. The installed version crashes Sodium.",
+   "steps": [
+    "Close MSI Afterburner and RivaTuner, including the icons near the clock.",
+    "To keep using it, install the newest RivaTuner version.",
+    "Start the game again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "installed version of RivaTuner Statistics Server \\(RTSS\\) is not compatible"
+   ]
+  },
+  {
+   "id": "nvidia_workaround_failed",
+   "severity": "high",
+   "issue": "Sodium could not protect the game from an NVIDIA driver bug",
+   "cause": "NVIDIA's Threaded Optimization setting breaks Minecraft. Sodium normally turns it off, but on this launch that did not work.",
+   "steps": [
+    "Open NVIDIA Control Panel, Manage 3D settings, Program Settings, and choose the Java program the game uses.",
+    "Set Threaded optimization to Off and press Apply.",
+    "Update the graphics driver from the maker's own site (nvidia.com), then restart the computer.",
+    "Close overlays and recording tools, then start the game again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "workarounds for the NVIDIA Graphics Driver did not apply correctly"
+   ]
+  },
+  {
+   "id": "vulkan_device_lost",
+   "severity": "critical",
+   "issue": "The graphics card stopped responding while using Vulkan",
+   "cause": "The driver reset during play. Common reasons are a driver bug, an unstable overclock or too little video memory.",
+   "steps": [
+    "Go to Options, Video Settings, and set Graphics API to Prefer OpenGL. Restart the game.",
+    "Update the graphics driver from the maker's own site (nvidia.com, amd.com or intel.com), then restart the computer.",
+    "Remove any graphics card overclock or undervolt.",
+    "If it happens on OpenGL too, try safe mode once to see if a performance feature is involved."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "any": [
+    "VK_ERROR_DEVICE_LOST"
+   ]
+  },
+  {
+   "id": "vulkan_out_of_memory",
+   "severity": "critical",
+   "issue": "Vulkan ran out of memory",
+   "cause": "The graphics card or the computer had no memory left for the game.",
+   "steps": [
+    "Lower Render Distance and use a lower resolution resource pack.",
+    "Close other games, browsers and recording tools.",
+    "Set Graphics API to Prefer OpenGL in Video Settings and restart."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "VK_ERROR_OUT_OF_(?:DEVICE|HOST|POOL)_MEMORY"
+   ]
+  },
+  {
+   "id": "vulkan_surface",
+   "severity": "high",
+   "issue": "Vulkan could not draw to the game window",
+   "cause": "Another program may be holding the window, or the driver did not accept the current screen mode.",
+   "steps": [
+    "Close overlays, recording tools and window managers, then start the game again.",
+    "Try windowed or borderless mode instead of full screen.",
+    "Set Graphics API to Prefer OpenGL in Video Settings and restart."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "VK_ERROR_(?:NATIVE_WINDOW_IN_USE|SURFACE_LOST|FULL_SCREEN_EXCLUSIVE)",
+    "(?:Exception|Error): Failed to (?:create Swapchain|create window surface|get surface capabilities|acquire image|present image)"
+   ]
+  },
+  {
+   "id": "opengl_out_of_memory",
+   "severity": "critical",
+   "issue": "The graphics card ran out of memory",
+   "cause": "There was not enough video memory for the window size, resource pack and render distance.",
+   "steps": [
+    "Lower Render Distance and remove high resolution resource packs.",
+    "Turn shaders off, or choose a lighter shader pack.",
+    "Close other games and browsers, then start again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "GL_OUT_OF_MEMORY"
+   ]
+  },
+  {
+   "id": "sodium_buffer_overflow",
+   "severity": "high",
+   "issue": "Sodium ran out of room while building the world",
+   "cause": "Sodium tried to write more block data than its buffer holds. A mod or resource pack with unusual block models is the usual reason.",
+   "steps": [
+    "Update Sodium. The FClient Launcher installs the right version.",
+    "Start once without extra resource packs.",
+    "Remove other mods that change blocks or rendering, then add them back one at a time.",
+    "If it still crashes, try safe mode once."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "all": [
+    "BufferOverflowException",
+    "^[ \\t]+at (?:knot//)?(?:net\\.caffeinemc\\.mods\\.sodium|me\\.jellysquid\\.mods\\.sodium)\\."
+   ]
+  },
+  {
+   "id": "opengl_unsupported",
+   "severity": "critical",
+   "issue": "The game could not start OpenGL",
+   "cause": "Minecraft needs OpenGL 3.3. The graphics driver is missing, is very old, or Windows is using its basic display driver.",
+   "steps": [
+    "Update the graphics driver from the maker's own site (nvidia.com, amd.com or intel.com), then restart the computer.",
+    "On a laptop, open Windows Settings, System, Display, Graphics, and set Java to High performance.",
+    "Do not start the game through Remote Desktop.",
+    "Graphics chips without OpenGL 3.3 cannot run this version."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "No supported graphics backend was found",
+    "Failed to create OpenGL (?:3\\.3 )?context",
+    "OpenGL is not supported:",
+    "driver does not appear to support OpenGL",
+    "pixel format not accelerated"
+   ]
+  },
+  {
+   "id": "out_of_memory_native",
+   "severity": "critical",
+   "issue": "The computer ran out of memory",
+   "cause": "Windows had no memory left to give the game. This is about the whole computer, so giving Minecraft more memory makes it worse.",
+   "steps": [
+    "Close browsers, other games and recording tools.",
+    "In the FClient Launcher, choose a lower memory setting.",
+    "Let Windows manage the page file, and keep at least 10 GB free on the system drive."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "insufficient memory for the Java Runtime Environment",
+    "Native memory allocation \\([^)\\n]*\\) failed",
+    "unable to create (?:new )?native thread",
+    "page(?:ing)? file is too small",
+    "OutOfMemoryError: (?:Direct buffer memory|Cannot reserve|Failed to (?:allocate|resize)|Out of (?:swap|native))",
+    "Failed to allocate CPU block"
+   ]
+  },
+  {
+   "id": "out_of_memory_heap",
+   "severity": "critical",
+   "issue": "Minecraft ran out of memory",
+   "cause": "The game used all the memory it was allowed to use.",
+   "steps": [
+    "In the FClient Launcher, choose one step more memory. 6 GB is a good choice with 16 GB of RAM.",
+    "Lower Render Distance and remove very large resource packs.",
+    "If it fills up again after a while, remove other mods one at a time to find a leak."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "OutOfMemoryError: (?:Java heap space|GC overhead limit|Metaspace|Requested array size)",
+    "OutOfMemoryError\\s*$",
+    "java\\.lang\\.OutOfMemoryError\\b"
+   ]
+  },
+  {
+   "id": "native_nvidia",
+   "severity": "critical",
+   "issue": "The NVIDIA driver crashed",
+   "cause": "The crash happened inside NVIDIA's own driver file, not in Minecraft or a mod.",
+   "steps": [
+    "Update the graphics driver from the maker's own site (nvidia.com), then restart the computer.",
+    "If it began after a driver update, install the previous version instead.",
+    "Remove any graphics card overclock and close overlays.",
+    "Try safe mode once to see if a performance feature sets it off."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "any": [
+    "^#\\s+C\\s+\\[(?:nvoglv\\d*|nvwgf\\w*|nvgpucomp\\d*|nvlddmkm|libnvidia[\\w.-]*|libGLX_nvidia[\\w.-]*)"
+   ],
+   "details": {
+    "file": "^#\\s+C\\s+\\[([\\w.-]+)"
+   }
+  },
+  {
+   "id": "native_amd",
+   "severity": "critical",
+   "issue": "The AMD driver crashed",
+   "cause": "The crash happened inside AMD's own driver file, not in Minecraft or a mod.",
+   "steps": [
+    "Update the graphics driver from the maker's own site (amd.com), then restart the computer.",
+    "If it began after a driver update, install the previous version instead.",
+    "Turn off AMD overlay, Anti-Lag and recording for the game.",
+    "Try safe mode once to see if a performance feature sets it off."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "any": [
+    "^#\\s+C\\s+\\[(?:ati\\w*|amdvlk\\w*|amdxx\\w*|amdocl\\w*|libvulkan_radeon[\\w.-]*|radeonsi[\\w.-]*)"
+   ],
+   "details": {
+    "file": "^#\\s+C\\s+\\[([\\w.-]+)"
+   }
+  },
+  {
+   "id": "native_intel",
+   "severity": "critical",
+   "issue": "The Intel graphics driver crashed",
+   "cause": "The crash happened inside Intel's own driver file, not in Minecraft or a mod.",
+   "steps": [
+    "Update the graphics driver from the maker's own site (intel.com), then restart the computer.",
+    "On a laptop with a second graphics card, open Windows Settings, System, Display, Graphics, and set Java to High performance.",
+    "Try safe mode once to see if a performance feature sets it off."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "any": [
+    "^#\\s+C\\s+\\[(?:ig\\w*icd\\d*|igvk\\w*|igc\\d*|igd\\w*|libvulkan_intel[\\w.-]*|iris_dri[\\w.-]*)"
+   ],
+   "details": {
+    "file": "^#\\s+C\\s+\\[([\\w.-]+)"
+   }
+  },
+  {
+   "id": "native_overlay",
+   "severity": "high",
+   "issue": "An overlay or recording program crashed the game",
+   "cause": "A program that draws on top of games crashed inside Minecraft.",
+   "steps": [
+    "Turn off overlays in Discord, Steam, OBS, RivaTuner and similar programs.",
+    "Restart the computer so nothing keeps running in the background.",
+    "Start the game. If it works, turn the overlays back on one at a time."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "^#\\s+C\\s+\\[(?:DiscordHook\\w*|graphics-hook\\w*|RTSSHooks\\w*|GameOverlayRenderer\\w*|gameoverlayrenderer[\\w.]*|overlay\\w*|MedalHook\\w*|owclient\\w*|nvspcap\\w*)"
+   ],
+   "details": {
+    "file": "^#\\s+C\\s+\\[([\\w.-]+)"
+   }
+  },
+  {
+   "id": "native_other",
+   "severity": "critical",
+   "issue": "The game crashed outside of Java",
+   "cause": "Something at system level failed. A driver, an overlay, faulty memory or a performance feature can all cause this.",
+   "steps": [
+    "Update the graphics driver and restart the computer.",
+    "Close overlays and recording tools.",
+    "Try safe mode once. If the game then runs, tell me, because that points to an FClient performance feature.",
+    "If it still happens, post the report below together with what you were doing when it started."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "any": [
+    "A fatal error has been detected by the Java Runtime Environment"
+   ],
+   "details": {
+    "file": "^#\\s+[CVJj]\\s+\\[?([\\w.-]+)"
+   },
+   "generic": true
+  },
+  {
+   "id": "optifine",
+   "severity": "critical",
+   "issue": "OptiFine does not work with FClient",
+   "cause": "OptiFine replaces the same parts of the game that Sodium, Iris and FClient use.",
+   "steps": [
+    "Remove OptiFine and OptiFabric from the mods folder.",
+    "Use Sodium for performance and Iris for shaders instead.",
+    "Start the game again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "^[ \\t]+at (?:knot//)?(?:net\\.optifine|me\\.modmuss50\\.optifabric)\\.",
+    "^\\s*- optifabric "
+   ]
+  },
+  {
+   "id": "shader_mods_together",
+   "severity": "critical",
+   "issue": "Iris and Oculus are installed at the same time",
+   "cause": "Oculus is a copy of Iris for other mod loaders. Both change the same rendering code, so only one can be used.",
+   "steps": [
+    "Delete the Oculus file from the mods folder. On Fabric, use Iris.",
+    "Make sure Iris and Sodium are both for your Minecraft version.",
+    "Start the game again."
+   ],
+   "safe_mode_flag": null,
+   "all": [
+    "^\\s*-? ?iris[: ]",
+    "^\\s*-? ?oculus[: ]"
+   ]
+  },
+  {
+   "id": "fclient_mixin_failed",
+   "severity": "critical",
+   "issue": "FClient could not hook into the game",
+   "cause": "One of FClient's changes did not fit. Usually another mod has changed the same code, or FClient is for another Minecraft version.",
+   "steps": [
+    "Open FClient Launcher. Choose Install & open launcher or Update & open launcher to repair the profile and mods. Press Play in the Minecraft Launcher.",
+    "Move all other mods out of the mods folder and start again. If that works, add them back one at a time.",
+    "Safe mode turns off FClient's optional performance features, which shows whether they are involved.",
+    "If it still happens, post the report below together with what you were doing when it started."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "any": [
+    "(?:MixinApplyError|InjectionError|InvalidInjectionException|InvalidMixinException|InvalidAccessorException)[^\\n]*from mod (?:fclient|fellesvisuals|fellesoptimizations|fellesaudio|fellesbots)\\b",
+    "CancellationException: [^\\n]*not cancellable[^\\n]*\\n(?:[ \\t]+at [^\\n]*\\n){0,4}[ \\t]+at [^\\n]*\\$(?:fclient|fellesvisuals|fellesoptimizations|fellesaudio|fellesbots)\\$"
+   ],
+   "details": {
+    "mod": "from mod ([\\w-]+)",
+    "mixin": "mixins\\.json:([\\w.$]+)"
+   }
+  },
+  {
+   "id": "mixin_failed",
+   "severity": "critical",
+   "issue": "A mod could not hook into the game",
+   "cause": "A mod tried to change Minecraft code that is different in this version, or that another mod had already changed.",
+   "steps": [
+    "Update the mod named below to a version made for your Minecraft version.",
+    "If it is up to date, remove it and start again.",
+    "If no mod is named, move half of your mods out at a time until the game starts."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Mixin transformation of \\S+ failed",
+    "MixinApplyError",
+    "MixinTransformerError",
+    "throwables\\.InjectionError",
+    "InvalidInjectionException",
+    "MixinPreProcessorException"
+   ],
+   "details": {
+    "mod": "from mod ([\\w-]+)"
+   },
+   "generic": true
+  },
+  {
+   "id": "mod_startup_crash",
+   "severity": "critical",
+   "issue": "A mod crashed while the game was starting",
+   "cause": "The mod named below failed during its own setup.",
+   "steps": [
+    "Update that mod to a version made for your Minecraft version.",
+    "If it still crashes, delete its settings file from the config folder.",
+    "If that does not help, remove the mod. If the mod is FClient, run the FClient Launcher again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Could not execute entrypoint stage",
+    "Exception while loading entries for entrypoint",
+    "ClassTweakerFormatException|AccessWidenerFormatException|Error reading class tweaker for mod"
+   ],
+   "details": {
+    "mod": "provided by '([\\w-]+)'|class tweaker for mod '([\\w-]+)'"
+   }
+  },
+  {
+   "id": "mod_api_mismatch",
+   "severity": "critical",
+   "issue": "A mod expects different game or library code",
+   "cause": "A mod is calling something that does not exist in this version. It is made for another Minecraft version or another version of a library.",
+   "steps": [
+    "Check the first lines of the report below. They usually name the mod.",
+    "Update that mod and the libraries it uses for your Minecraft version.",
+    "If you updated only FClient or only Sodium by hand, run the FClient Launcher so all parts match."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "^(?:Caused by: )?java\\.lang\\.(?:NoSuchMethodError|NoSuchFieldError|NoClassDefFoundError|AbstractMethodError|IncompatibleClassChangeError|IllegalAccessError)\\b"
+   ]
+  },
+  {
+   "id": "resource_pack_shaders",
+   "severity": "high",
+   "issue": "A resource pack changes shaders the game cannot use",
+   "cause": "The pack replaces Minecraft's drawing code, and that code does not fit this version or Sodium.",
+   "steps": [
+    "Hold F3 and press T in the game to reload packs, or remove the pack from the resourcepacks folder.",
+    "Start without resource packs to confirm.",
+    "Look for a version of the pack made for your Minecraft version."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "resource pack replaces terrain shaders",
+    "Failed to load required shader programs",
+    "Failed to recover from resource pack error"
+   ]
+  },
+  {
+   "id": "iris_pack_broken",
+   "severity": "medium",
+   "issue": "The shader pack could not be opened",
+   "cause": "The shader pack file is damaged, missing or packed the wrong way.",
+   "steps": [
+    "Delete the pack from the shaderpacks folder and download it again from its official page.",
+    "Do not unzip it, unless the author says so.",
+    "Choose the pack again under Options, Video Settings, Shader Packs."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "shaderpack \\\"[^\\\"\\n]*\\\" (?:appears to be corrupted|because it)",
+    "Failed to load the shaderpack",
+    "Could not load the shaderpack",
+    "because the shaderpack could not be loaded"
+   ]
+  },
+  {
+   "id": "iris_shader_compile",
+   "severity": "medium",
+   "issue": "The shader pack does not work with this graphics card or version",
+   "cause": "Iris could not build the shader pack, so shaders were turned off.",
+   "steps": [
+    "Update the shader pack and Iris.",
+    "Set the pack back to its default options.",
+    "Update the graphics driver. If it still fails, try another pack."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "net\\.irisshaders\\S*ShaderCompileException",
+    "Failed to create shader rendering pipeline",
+    "Shader compilation failed for "
+   ]
+  },
+  {
+   "id": "render_pipeline_failed",
+   "severity": "high",
+   "issue": "Part of the game's drawing code could not be loaded",
+   "cause": "A rendering piece is missing or failed to build. A half finished update, a resource pack or another rendering mod can cause it.",
+   "steps": [
+    "Open FClient Launcher. Choose Install & open launcher or Update & open launcher to repair the profile and mods. Press Play in the Minecraft Launcher.",
+    "Start without resource packs and shaders.",
+    "Remove other rendering mods, then add them back one at a time.",
+    "If it still happens, post the report below together with what you were doing when it started."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "any": [
+    "mojang\\S*ShaderCompileException",
+    "Failed to find or load pipeline",
+    "Missing uniform \\w+",
+    "must match pipeline color target state"
+   ],
+   "details": {
+    "pipeline": "load pipeline ([\\w:/.-]+)"
+   }
+  },
+  {
+   "id": "stack_overflow",
+   "severity": "high",
+   "issue": "The game got stuck in a loop",
+   "cause": "Some code kept calling itself until Java stopped it. This is nearly always a bug in a mod, or two mods calling each other.",
+   "steps": [
+    "Check the repeated lines in the report below. They usually name the mod.",
+    "Update or remove that mod.",
+    "If it still happens, post the report below together with what you were doing when it started."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "StackOverflowError"
+   ]
+  },
+  {
+   "id": "disk_full",
+   "severity": "high",
+   "issue": "The disk is full",
+   "cause": "The game could not save a file because the drive has no space left.",
+   "steps": [
+    "Free at least 5 GB on the drive with your Minecraft folder.",
+    "Old files in logs, crash-reports and screenshots are safe to delete.",
+    "Start the game again and check that your settings and world saved."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "not enough space on the disk",
+    "No space left on device",
+    "Disk quota exceeded"
+   ]
+  },
+  {
+   "id": "world_locked",
+   "severity": "medium",
+   "issue": "This world is already open",
+   "cause": "Another copy of Minecraft is using the world, or an earlier one did not close completely.",
+   "steps": [
+    "Close every Minecraft window.",
+    "Open Task Manager and end any Java program left over from the game.",
+    "Restart the computer if the message stays, then open the world again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "already locked \\(possibly by other Minecraft instance",
+    "DirectoryLock\\$LockException"
+   ]
+  },
+  {
+   "id": "world_damaged",
+   "severity": "high",
+   "issue": "A world save is damaged",
+   "cause": "Part of the world could not be read. A power cut, a crash while saving or a full disk can do this.",
+   "steps": [
+    "Copy the world folder somewhere safe before you try anything else.",
+    "Choose the world, press Edit, then Open Backups Folder. Restore the newest backup if there is one.",
+    "If the world opens but areas are missing, only those chunks were damaged."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Failed to load world data from",
+    "Region file \\S+ has (?:truncated header|(?:an )?invalid sector)",
+    "level\\.dat[^\\n]{0,80}(?:corrupt|ZipException|EOFException)"
+   ]
+  },
+  {
+   "id": "native_library_missing",
+   "severity": "critical",
+   "issue": "A system library could not be loaded",
+   "cause": "A file that Minecraft or a mod needs is missing, blocked by antivirus, or made for another type of computer.",
+   "steps": [
+    "Check whether your antivirus has blocked a file from Minecraft or Java.",
+    "Clear any custom Java, and use 64-bit Java 25.",
+    "In the Minecraft Launcher, delete the FClient installation, then run the FClient Launcher again. Worlds stay in the game folder."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "UnsatisfiedLinkError",
+    "Failed to locate library:"
+   ],
+   "details": {
+    "library": "locate library: ([\\w.-]+)"
+   }
+  },
+  {
+   "id": "watchdog",
+   "severity": "low",
+   "issue": "The game took too long to close",
+   "cause": "Minecraft was already shutting down when it got stuck, so it stopped itself. Your world is normally saved before this.",
+   "steps": [
+    "Open your world once and check that it is fine.",
+    "If it happens every time, remove other mods one at a time.",
+    "If it still happens, post the report below together with what you were doing when it started."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Watchdog \\(Client shutdown",
+    "Description: Client shutdown from post-main"
+   ]
+  },
+  {
+   "id": "crash_in_fclient",
+   "severity": "high",
+   "issue": "FClient crashed",
+   "cause": "The error happened inside FClient's own code, so this is most likely a bug for me to fix.",
+   "steps": [
+    "Open FClient Launcher. Choose Install & open launcher or Update & open launcher to repair the profile and mods. Press Play in the Minecraft Launcher.",
+    "If the crash comes back, start once in safe mode.",
+    "Post the report below with what you were doing when it crashed."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "any": [
+    "^(?:Caused by: )?[\\w.$]+(?:Exception|Error)\\b[^\\n]*\\n(?:[ \\t]+at [^\\n]*\\n){0,3}?[ \\t]+at (?:(?:knot//)?dev\\.felle\\.|[^\\n]*\\$(?:fclient|fellesvisuals|fellesoptimizations|fellesaudio|fellesbots)\\$)"
+   ],
+   "details": {
+    "error": "^(?:Caused by: )?([\\w.$]+(?:Exception|Error))\\b",
+    "doing": "^Description: ([^\\n]+)"
+   }
+  },
+  {
+   "id": "crash_unrecognized",
+   "severity": "high",
+   "issue": "Minecraft crashed for a reason I do not recognize",
+   "cause": "The log has a crash report, but it does not match a known problem.",
+   "steps": [
+    "Start once with only FClient, Fabric API and Sodium in the mods folder.",
+    "If that works, add your other mods back one at a time.",
+    "If it still crashes, try safe mode once.",
+    "If it still happens, post the report below together with what you were doing when it started."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "any": [
+    "^Description: [^\\n]*\\n\\s*[\\w.$]+(?:Exception|Error)\\b",
+    "^---- Minecraft Crash Report ----",
+    "Minecraft has crashed!",
+    "Reported exception thrown",
+    "Unreported exception thrown",
+    "^Exception in thread \\\"(?:main|Render thread)\\\""
+   ],
+   "details": {
+    "error": "^(?:Caused by: )?([\\w.$]+(?:Exception|Error))\\b",
+    "doing": "^Description: ([^\\n]+)"
+   },
+   "generic": true
+  },
+  {
+   "id": "exit_code_only",
+   "severity": "high",
+   "issue": "The game closed without a Java error",
+   "cause": "The launcher only reports an exit code. That usually means a driver, overlay or system problem.",
+   "steps": [
+    "Look in the game folder for a file starting with hs_err_pid. If there is one, check that file with this tool.",
+    "Update the graphics driver and close overlays.",
+    "Try safe mode once to see if a performance feature is involved."
+   ],
+   "safe_mode_flag": "-Dfellesoptimizations.safe=true",
+   "any": [
+    "exit(?:ed)?(?: with)?(?: code)?:? (?:code )?-(?:1073741819|1073740791|1073740940|1073741571|1073741515|805306369)",
+    "\\b0xC000(?:0005|0409|0374|00FD|0135)\\b"
+   ],
+   "details": {
+    "code": "(-\\d{6,}|0xC000\\w{4})"
+   },
+   "generic": true
+  },
+  {
+   "id": "invalid_session",
+   "severity": "medium",
+   "issue": "Your login has expired",
+   "cause": "Minecraft's servers did not accept the current login. This happens when the game has been open for a long time or you logged in elsewhere.",
+   "steps": [
+    "Close the game and the Minecraft Launcher completely.",
+    "Open the launcher again. Log out and in if it asks.",
+    "Start the game from there and join the server again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Failed to log in: Invalid session",
+    "Invalid session \\(Try restarting"
+   ]
+  },
+  {
+   "id": "auth_servers_down",
+   "severity": "medium",
+   "issue": "Minecraft's login servers did not answer",
+   "cause": "Mojang's login service is down, or your network, VPN or firewall blocks it.",
+   "steps": [
+    "Wait a few minutes and try again.",
+    "Turn off your VPN or proxy, and allow Java through the firewall.",
+    "Try another network, such as a phone hotspot, to see if yours is blocking it."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "AuthenticationUnavailableException",
+    "authentication servers are (?:currently not reachable|down)",
+    "Couldn't verify username because servers are unavailable",
+    "Authentication failed: \\S*unavailable",
+    "(?:sessionserver|authserver|api)\\.(?:mojang|minecraftservices)\\.com[^\\n]{0,120}(?:timed out|refused|reset)"
+   ]
+  },
+  {
+   "id": "multiplayer_not_allowed",
+   "severity": "medium",
+   "issue": "This account is not allowed to play online",
+   "cause": "Multiplayer is turned off for the Microsoft account. This is common for child accounts.",
+   "steps": [
+    "Open the privacy settings for the account on xbox.com. A parent has to do this for a child account.",
+    "Allow multiplayer and joining other players' worlds.",
+    "Log out of the Minecraft Launcher, log in again and start the game."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Multiplayer is disabled\\. Please check your Microsoft account"
+   ]
+  },
+  {
+   "id": "profile_key_expired",
+   "severity": "medium",
+   "issue": "The clock on this computer may be wrong",
+   "cause": "Minecraft signs your login with a time stamp. If the clock is off, servers reject it.",
+   "steps": [
+    "Open Windows Settings, Time and language, Date and time.",
+    "Turn on automatic time and press Sync now.",
+    "Restart the game and join again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Expired profile public key",
+    "Invalid signature for profile public key",
+    "Out-of-order chat packet received"
+   ]
+  },
+  {
+   "id": "server_version",
+   "severity": "medium",
+   "issue": "The server uses another Minecraft version",
+   "cause": "The server does not accept the version you are playing.",
+   "steps": [
+    "Check which Minecraft version the server uses.",
+    "Start that version, or ask the server owner whether yours will be supported.",
+    "FClient only works on the Minecraft version it was made for."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Incompatible client! Please use",
+    "Outdated (?:client|server)!"
+   ],
+   "details": {
+    "version": "Please use ([\\w.-]+)"
+   }
+  },
+  {
+   "id": "relay_failed",
+   "severity": "medium",
+   "issue": "The e4mc relay did not connect",
+   "cause": "Hosting online uses the e4mc relay service. It could not be reached, so friends cannot join with that address.",
+   "steps": [
+    "Press Stop hosting, wait a minute and choose Host online via e4mc again.",
+    "Turn off your VPN and allow Java through the firewall.",
+    "Until it works, friends on the same network or VPN can join with your LAN address."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "error in e4mc",
+    "^[ \\t]+at (?:knot//)?link\\.e4mc\\.",
+    "e4mc[^\\n]{0,80}(?:failed|timed out|unreachable)"
+   ]
+  },
+  {
+   "id": "unknown_host",
+   "severity": "medium",
+   "issue": "The server address was not found",
+   "cause": "The address is misspelled, the server has moved, or your DNS is not working.",
+   "steps": [
+    "Check the server address letter by letter.",
+    "Try another server. If none work, restart your router.",
+    "Ask the server owner whether the address has changed."
+   ],
+   "safe_mode_flag": null,
+   "all": [
+    "Couldn't connect to server",
+    "UnknownHostException|UnresolvedAddressException|Unknown host"
+   ]
+  },
+  {
+   "id": "connection_timeout",
+   "severity": "medium",
+   "issue": "The server did not answer",
+   "cause": "The server is offline, or something between you and it blocks the connection.",
+   "steps": [
+    "Check that the server is online and that the port is right.",
+    "Turn off your VPN, and allow Java through the firewall.",
+    "Try another server to see whether the problem is on your side."
+   ],
+   "safe_mode_flag": null,
+   "all": [
+    "Couldn't connect to server",
+    "ConnectTimeoutException|connection timed out|Connection refused|No route to host|Network is unreachable"
+   ]
+  },
+  {
+   "id": "connection_lost",
+   "severity": "low",
+   "issue": "The connection to the server was lost",
+   "cause": "The network connection dropped while you were playing. Usually the server restarted or your internet had a short break.",
+   "steps": [
+    "Join the server again.",
+    "Use a cable instead of Wi-Fi if it happens often.",
+    "If only one server does this, tell its owner."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "disconnected with reason: [^\\n]*(?:Connection reset|Timed out|End of stream|closed|forcibly)"
+   ]
+  },
+  {
+   "id": "file_locked",
+   "severity": "medium",
+   "issue": "The game is not allowed to use one of its files",
+   "cause": "Another program has the file open, it is read-only, or antivirus is blocking it.",
+   "steps": [
+    "Close the game, the launcher and any program that has the Minecraft folder open.",
+    "Check that antivirus or ransomware protection is not blocking Java.",
+    "Restart the computer and try again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "AccessDeniedException",
+    "being used by another process",
+    "Permission denied"
+   ]
+  },
+  {
+   "id": "audio_device",
+   "severity": "medium",
+   "issue": "The game could not start its sound",
+   "cause": "No usable sound device was found, so Minecraft turned sound off.",
+   "steps": [
+    "Connect your headphones or speakers before starting the game.",
+    "Set them as the default output in Windows sound settings.",
+    "In Minecraft, open Options, Music and Sounds, and set Device to System Default."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Error starting SoundSystem",
+    "Failed to open OpenAL device",
+    "Unable to create OpenAL context",
+    "OpenAL 1\\.1 not supported"
+   ]
+  },
+  {
+   "id": "audio_mod_conflict",
+   "severity": "low",
+   "issue": "FClient's sound features are partly off",
+   "cause": "Another mod or the launcher has changed the same sound code. FClient turned its own part off and uses normal Minecraft sound.",
+   "steps": [
+    "You can keep playing. This is not a crash.",
+    "To get the features back, remove other mods that change sound."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "\\[FellesAudio\\] Some hooks did not apply",
+    "\\[FellesAudio\\] '[^'\\n]*' failed and was switched off"
+   ]
+  },
+  {
+   "id": "windows_media",
+   "severity": "low",
+   "issue": "Music detection is not available",
+   "cause": "FClient could not reach the Windows media service, so it cannot show what you are listening to. The game itself is fine.",
+   "steps": [
+    "Restart the computer, then start your music app before the game.",
+    "Install pending Windows updates.",
+    "On Windows N editions, install the Media Feature Pack from Optional features."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Windows media session",
+    "WinRtException",
+    "RoGetActivationFactory"
+   ]
+  },
+  {
+   "id": "vulkan_missing",
+   "severity": "medium",
+   "issue": "Vulkan is not available on this computer",
+   "cause": "The driver has no working Vulkan support, so the game uses OpenGL instead.",
+   "steps": [
+    "You can keep playing on OpenGL.",
+    "To use Vulkan, update the graphics driver from nvidia.com, amd.com or intel.com.",
+    "Older graphics chips do not support the Vulkan version Minecraft needs."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Vulkan loader library is missing",
+    "No Vulkan capable devices",
+    "Vulkan is not supported:",
+    "VK_ERROR_(?:INCOMPATIBLE_DRIVER|INITIALIZATION_FAILED|FEATURE_NOT_PRESENT|EXTENSION_NOT_PRESENT)",
+    "Failed to load Vulkan loader",
+    "Vulkan initialization failed\\. OpenGL restored"
+   ]
+  },
+  {
+   "id": "iris_vulkan",
+   "severity": "medium",
+   "issue": "Shaders do not work with Vulkan",
+   "cause": "Iris needs OpenGL, but the game is set to Vulkan.",
+   "steps": [
+    "Go to Options, Video Settings, and set Graphics API to Prefer OpenGL.",
+    "Restart the game.",
+    "Choose your shader pack again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Iris cannot run when using Vulkan"
+   ]
+  },
+  {
+   "id": "wrong_loader_mod",
+   "severity": "medium",
+   "issue": "A mod in the folder is not for Fabric",
+   "cause": "Fabric skipped a file made for Forge, NeoForge or another loader, so that mod is not working.",
+   "steps": [
+    "Look for the file named in the report below.",
+    "Download the Fabric version, or remove the file. Oculus is for Forge, so use Iris on Fabric."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "Found \\d+ non-fabric mods?:"
+   ],
+   "details": {
+    "file": "^\\s*- ([\\w.+-]+\\.jar)"
+   }
+  },
+  {
+   "id": "fclient_settings_damaged",
+   "severity": "low",
+   "issue": "FClient's performance settings could not be read",
+   "cause": "The settings file is damaged. FClient used its defaults and kept the old file.",
+   "steps": [
+    "You can keep playing with the default settings.",
+    "To fix it, close the game and move fellesoptimizations.json out of the config folder.",
+    "Start the game and choose your settings again."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "FellesOptimizations: [^\\n]* was unreadable"
+   ]
+  },
+  {
+   "id": "fclient_feature_off",
+   "severity": "low",
+   "issue": "FClient turned off one feature after an error",
+   "cause": "A performance or HUD feature failed. FClient switched it off so you could keep playing.",
+   "steps": [
+    "You can keep playing. Restarting turns the feature on again.",
+    "If it happens every time, turn that feature off in FClient's settings.",
+    "If it still happens, post the report below together with what you were doing when it started."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "FellesOptimizations feature '[^'\\n]*' failed",
+    "FellesVisuals HUD widget '[^'\\n]*' disabled"
+   ],
+   "details": {
+    "feature": "(?:feature|widget) '([\\w.-]+)'"
+   }
+  },
+  {
+   "id": "fclient_recovered_startup",
+   "severity": "low",
+   "issue": "FClient started in safe mode by itself",
+   "cause": "The launch before this one did not finish, so FClient turned its optional performance features off this time.",
+   "steps": [
+    "Close the game normally and start it again. The features come back.",
+    "If it keeps happening, check the log from the launch that failed, not this one."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "FellesOptimizations: the previous launch [^\\n]*did not complete startup"
+   ]
+  },
+  {
+   "id": "opengl_basic_path",
+   "severity": "info",
+   "issue": "Some graphics speedups are not available here",
+   "cause": "This computer has an older OpenGL version, which is normal on Mac. FClient uses the standard drawing path instead. This is not a crash.",
+   "steps": [
+    "You can keep playing. Nothing needs to be fixed.",
+    "On Windows or Linux, a newer graphics driver may turn the speedups on."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "macOS OpenGL 4\\.1 lacks ARB_buffer_storage",
+    "requires GL_ARB_buffer_storage, GL_ARB_direct_state_access",
+    "using drivers: 4\\.1 (?:Metal|ATI|INTEL|NVIDIA)[- ]"
+   ],
+   "healthy": true
+  },
+  {
+   "id": "nvidia_workaround_active",
+   "severity": "info",
+   "issue": "Sodium's NVIDIA protection is working",
+   "cause": "Sodium turned off a driver setting that causes crashes. This line is normal on NVIDIA cards and is not an error.",
+   "steps": [
+    "Nothing needs to be fixed.",
+    "If the game did crash, check the crash report from the crash-reports folder instead of this log."
+   ],
+   "safe_mode_flag": null,
+   "any": [
+    "NVIDIA_THREADED_OPTIMIZATIONS_BROKEN"
+   ],
+   "healthy": true
+  }
+ ]
+}

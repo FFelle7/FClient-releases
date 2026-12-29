@@ -1,0 +1,239 @@
+{
+  "files": {
+    "LICENSE": {
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "size": 35147
+    },
+    "discord-bot/crash_doctor/build_jar.py": {
+      "sha256": "876db487ccd5a0c2b93d4caeec39616416701dcfe8f3bec4d23e3ba677875b80",
+      "size": 1387
+    },
+    "discord-bot/crash_doctor/java/dev/felle/crashdoctor/CrashDoctor.java": {
+      "sha256": "f7a3717f54bbb0a40fda4e4a77a787787038fff294acc0b6686b7b44a602ef21",
+      "size": 18080
+    },
+    "discord-bot/crash_doctor/java/dev/felle/crashdoctor/Json.java": {
+      "sha256": "4465a2941cafaab01dd27995a8fbded224848736204fbbe68270f16d9b1a00da",
+      "size": 4348
+    },
+    "discord-bot/crash_doctor/java/dev/felle/crashdoctor/Redactor.java": {
+      "sha256": "f8654c61343b5f6302c177de326cbac482f4465890fa553e8ccda31413c28ed5",
+      "size": 5797
+    },
+    "discord-bot/crash_doctor/rules/redaction.json": {
+      "sha256": "3f03675c9d85f6729d65ff8845ffeffcfc656b4b25802bbaf7c6cc3eaa7e38a5",
+      "size": 9819
+    },
+    "discord-bot/crash_doctor/rules/signatures.json": {
+      "sha256": "6decff35d394d6746826696f8aaa9ea5ebba5fecc2c8ec226dc9291575a91a04",
+      "size": 50253
+    },
+    "discord-bot/crash_doctor/tests/fixtures/corrupt_jar.log": {
+      "sha256": "e94dd25f2343939fb92be07f71262c1456f620f621f66a80d7e5e9037107c2dd",
+      "size": 411
+    },
+    "launcher/.cargo/config.toml": {
+      "sha256": "236d42c27f9d56283e103b1ba359420436aed62cbe2da5e39a90cf8a213c20d1",
+      "size": 184
+    },
+    "launcher/Cargo.lock": {
+      "sha256": "05bbc1b778a6a8975f98a887e051fad952d639e1de5ab5c34e69719c56eebd2b",
+      "size": 128455
+    },
+    "launcher/Cargo.toml": {
+      "sha256": "d778184091d773c1f2b241f3430c35418f905e7d061e4445d80c74aba8d11897",
+      "size": 1137
+    },
+    "launcher/RELEASES.md": {
+      "sha256": "b5352d69ac9984fcb957c39573b1fc53ed81854888b3e2a3564e8f157cbb0dd7",
+      "size": 11021
+    },
+    "launcher/assets/Inter-OFL.txt": {
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "size": 4377
+    },
+    "launcher/assets/Inter.ttf": {
+      "sha256": "f1bc97421091e36fe0b302e280119c2ca34fb56049964db2c73de4daa6c15b9f",
+      "size": 66992
+    },
+    "launcher/assets/azure.png": {
+      "sha256": "3ccd952b8bd09887ff86a20f2cbee4bc6273ad5f7faa3d489925ba576e9f5895",
+      "size": 788987
+    },
+    "launcher/assets/background.png": {
+      "sha256": "32f89ed0162bb395534d50266ac0b39ef7cd4327a4ec1c160524783f5b8bcfa3",
+      "size": 1104632
+    },
+    "launcher/assets/crash-doctor.jar": {
+      "sha256": "726189f5a08d3fd43ff977728096fd6896eb1ee3984250d509b441a0d2f68177",
+      "size": 38793
+    },
+    "launcher/assets/emerald.png": {
+      "sha256": "6b1dfb94618957d8043e4d4708b5efedc25c2a645d76a397e0bde950435d042d",
+      "size": 670748
+    },
+    "launcher/assets/fabric-loader-0.20.1-26.3.json": {
+      "sha256": "086e03503489d19590e8e3c0c5ad47caca4d2bde05018698ff0ea45f5335e951",
+      "size": 2838
+    },
+    "launcher/assets/firestorm.png": {
+      "sha256": "946ae32a1a04487ed8e02e3fcb7461f5566757855f5a44dfc0794df4d10f0909",
+      "size": 891754
+    },
+    "launcher/assets/glow.png": {
+      "sha256": "2ec95d71ba45ebcdc93d33219c1a827ddc830da77a3589c0784fffccfd8756d5",
+      "size": 7241
+    },
+    "launcher/assets/icon.ico": {
+      "sha256": "677ba29894e82599ee8b1de0404ac63e9f43de90f1cffa0ba80c46b689273d36",
+      "size": 76637
+    },
+    "launcher/assets/icon.png": {
+      "sha256": "bf7efbfbcc680128df9072a401f6d995735ab024187d47cd0dc3cae6bf15d9da",
+      "size": 46497
+    },
+    "launcher/assets/logo.png": {
+      "sha256": "bfcfe4766bde74023ec37309edbf2df4e1d58ee1322f4ec814a8a6c31e01bc78",
+      "size": 3128
+    },
+    "launcher/assets/wordmark.png": {
+      "sha256": "196552eeb41c27d28dbe163c546f55cf11589deab01a22af542b6f88862b9b5c",
+      "size": 4244
+    },
+    "launcher/build-release.ps1": {
+      "sha256": "f5b16b9d69f3290d41bb9d56f3e94e0ffa151b75f8024e94012371a0c3fe5220",
+      "size": 4880
+    },
+    "launcher/build.rs": {
+      "sha256": "c2efbb4b762d76e4f73b9e410380eaa1d53dcf181e5962bf606887c7f2cc2f8a",
+      "size": 2597
+    },
+    "launcher/bundle.py": {
+      "sha256": "88de0b02dbd182b451b322fa72c300c3632a40c42ff83c3623a8a020e851e4cd",
+      "size": 12289
+    },
+    "launcher/licenses.py": {
+      "sha256": "0ba7dca18a761d4154d669613548bd4b8584255a36fdc441a0c0071a9bd1c13e",
+      "size": 3747
+    },
+    "launcher/packaging/macos/Info.plist": {
+      "sha256": "c8cfc89f4e915a949967a5e1498345d6d6276a802eda94ead8cbd16a2b5d6ccd",
+      "size": 1331
+    },
+    "launcher/packaging/macos/OPEN-ME-FIRST.txt": {
+      "sha256": "2dacf100e3c7ace5aa7b6ebce7cc4415d39844795455bf6b2a8bbbd3e84352dc",
+      "size": 713
+    },
+    "launcher/packaging/macos/package.sh": {
+      "sha256": "8ba7e82242660f580d1015510774a180a8957dcaa18faa40e2a363062054ef72",
+      "size": 4862
+    },
+    "launcher/rehearse.py": {
+      "sha256": "c8ddbcd8cb2c4a60c432807d41e8a19d0c7601ab5db18cf997c1499ac4d5fb82",
+      "size": 6220
+    },
+    "launcher/release_source.py": {
+      "sha256": "ccdc7a27667c86c8833d986fbf800b88fd2214523a7b0a4300f64f39490b3461",
+      "size": 6348
+    },
+    "launcher/src/config.rs": {
+      "sha256": "2f882405fe90ba5c7a946a9b2b7ae94a56c8d7f699d4ede74b1d6387139ce19b",
+      "size": 6938
+    },
+    "launcher/src/crash_doctor.rs": {
+      "sha256": "215de804b9c6655cff7148af5f4cbc50f8fddcd0e6ddfcfa90f3438c16ea4a39",
+      "size": 22394
+    },
+    "launcher/src/install.rs": {
+      "sha256": "12b3d90394d29b8a2bd1cd3ad26a10c5a1c2cca4d2c4005717e7b02c0b5a8fa5",
+      "size": 130136
+    },
+    "launcher/src/install/candidate.rs": {
+      "sha256": "b12295f5f1055eec3724ca01a9d4040a8b3bced686d442d56fa5477ace241351",
+      "size": 3574
+    },
+    "launcher/src/install/inventory.rs": {
+      "sha256": "92df963cf2b0287b20e682958eae6808d21e5cc447bd5ae13374531c251f1799",
+      "size": 12846
+    },
+    "launcher/src/install/setup.rs": {
+      "sha256": "ab002532cdd9acb326a2f9f59e7ea2d46608210d9acf8ebd6f22307ec6cecc84",
+      "size": 6521
+    },
+    "launcher/src/install/sodium.rs": {
+      "sha256": "915fc0da6c3ab37dd07521cad887c48344c1f5f30ebe35b93222e89c1ebcff95",
+      "size": 10886
+    },
+    "launcher/src/main.rs": {
+      "sha256": "020296b9c8811faec24fe2329a25036ad1248ff2db1d1a81b3b8068d855d1556",
+      "size": 2022
+    },
+    "launcher/src/net.rs": {
+      "sha256": "7e93f6168d558986cbeeaee6292dd08645a4a3984f5fae911faabbc972ae8345",
+      "size": 36674
+    },
+    "launcher/src/profiles.rs": {
+      "sha256": "385ca89f394a530be555904f867a433163ad1bf5bc03385327262248359336a5",
+      "size": 19557
+    },
+    "launcher/src/release.rs": {
+      "sha256": "a7708fb0e1bccd55f05a3a3fc8211a141a91326cdcac5f446302a7efa61f5681",
+      "size": 18344
+    },
+    "launcher/src/shortcut.rs": {
+      "sha256": "73e6de5657056bc2969848d718295f7fb28d72d5dfd8d776f6edc82d6322f891",
+      "size": 8438
+    },
+    "launcher/src/system.rs": {
+      "sha256": "30828df558602d313a97cd57f3f91725fb564f716c9b185d0437e41c7a89508f",
+      "size": 8560
+    },
+    "launcher/src/system/mac_rules.rs": {
+      "sha256": "ec979ab60908bac8a0fbc97fa26931e616c477414bdf2960ab98ecc6c04231e6",
+      "size": 17425
+    },
+    "launcher/src/system/macos.rs": {
+      "sha256": "d851ddf7d21533568bb690662db6bf575c920f3ac68130189da14b679de05cd9",
+      "size": 6112
+    },
+    "launcher/src/system/windows.rs": {
+      "sha256": "a08c7ec6d9dea4732ae184bedb26b65e3d092d3c2e27819756f01dd63f6e0363",
+      "size": 9536
+    },
+    "launcher/src/targets.rs": {
+      "sha256": "af18425d7a0423c9f36c98d00cbe5744b0be869a212bccf5f87ef2fe81d70b65",
+      "size": 34387
+    },
+    "launcher/src/ui.rs": {
+      "sha256": "cd62a4c033e3af5e07a7398a31009eb213200239f657d4d84f2d934289837742",
+      "size": 50933
+    },
+    "launcher/src/ui/gallery.rs": {
+      "sha256": "da44657920d973d53084cda4e5d003d693a0bc62cdec870191edc20d023bdc81",
+      "size": 6661
+    },
+    "launcher/test_bundle.py": {
+      "sha256": "d45ace010b6a2fea1e82974b6447f491b26c0a1e92cf31791c33ffcc7e5a4029",
+      "size": 11042
+    },
+    "launcher/version-vectors.json": {
+      "sha256": "8b702143070fca5fc629a345bca3d9d258d530725cf39c00bf6c9d0a10fe0c27",
+      "size": 1374
+    },
+    "tools/qualification/omega-opus/LAUNCHER_THIRD_PARTY_NOTICES.md": {
+      "sha256": "3424042ec724bc7f6697c65cb01b4bfc341556ee09bdfa97cda621610a23cb6c",
+      "size": 411979
+    },
+    "tools/qualification/omega-opus/launcher_notices.py": {
+      "sha256": "c19ecc805ade5b557f08439c170f78b4615d71c9bdfe5324143f805ca0c2e27a",
+      "size": 7192
+    },
+    "tools/sign-release.mjs": {
+      "sha256": "3c36315c760f0a0c22b108887f613759eec6c94873b4ebefba6a4b79120c4226",
+      "size": 4475
+    }
+  },
+  "format": 1,
+  "launcher_version": "1.0.1",
+  "license": "GPL-3.0-only"
+}

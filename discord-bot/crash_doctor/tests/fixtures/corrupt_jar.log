@@ -1,0 +1,3 @@
+net.fabricmc.loader.impl.discovery.ModResolutionException: Mod discovery failed: java.lang.RuntimeException: Error analyzing [C:\Users\Testy McTestface\AppData\Roaming\.minecraft\mods\sodium-fabric.jar]: java.util.zip.ZipException: zip END header not found
+	at net.fabricmc.loader.impl.discovery.ModDiscoverer.discoverMods(ModDiscoverer.java:155)
+Caused by: java.util.zip.ZipException: zip END header not found

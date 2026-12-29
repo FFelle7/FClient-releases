@@ -1,0 +1,14 @@
+FClient Launcher for Mac
+
+1. Drag "FClient Launcher" onto the Applications folder.
+2. Open it from Applications. This copy isn't notarized by Apple, so macOS stops it the first time.
+
+macOS 15 and newer
+   Close the message. Open System Settings > Privacy & Security, scroll down to Security and click
+   "Open Anyway" next to FClient Launcher. The button is there for about an hour after you tried to open the app.
+
+macOS 11 to 14
+   Right-click (or Control-click) the app, choose Open, then Open again.
+
+You only do this once. Get the launcher only from the official FClient Discord, and never switch Gatekeeper off for it.
+If macOS says the app contains malware or is damaged, delete it and download it again.
