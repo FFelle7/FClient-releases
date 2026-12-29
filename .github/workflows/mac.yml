@@ -1,4 +1,4 @@
-name: Mac live folder install
+name: Mac preview regression and folder test
 on:
   push:
     branches: [preview-build-v11]
@@ -20,6 +20,7 @@ jobs:
           rustup default 1.100.1
           rustup target add aarch64-apple-darwin x86_64-apple-darwin
           cd launcher
+          env -u FCLIENT_RELEASE_PUBLIC_KEY -u FCLIENT_MINIMUM_RELEASE cargo test --locked
           cargo test --locked -- --ignored --exact install::tests::preview_folder_install --nocapture
         env:
           FCLIENT_RELEASE_PUBLIC_KEY: "cd402fdfade2374db4d228caa3c64b2283a6931bb79daa526ad7a243f01380b3"

@@ -530,7 +530,7 @@ mod tests {
         fs::create_dir(root.join(NEW_PROFILE)).unwrap();
         fs::write(root.join(NEW_PROFILE).join("mine.txt"), b"keep").unwrap();
         let id = create_prism(NEW_PROFILE, &root, &mods, 6).unwrap();
-        assert_eq!(id, "FClient 1.0 (26.3) (2)");
+        assert_eq!(id, "FClient Preview (26.3) (2)");
         assert_eq!(fs::read(root.join(NEW_PROFILE).join("mine.txt")).unwrap(), b"keep");
         assert_eq!(fs::read_dir(root.join(&id).join("minecraft/mods")).unwrap().count(), 1);
         assert!(!root.join(".fclient-new").exists());

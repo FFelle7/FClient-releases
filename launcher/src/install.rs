@@ -1143,11 +1143,15 @@ pub(crate) mod tests {
     #[test]
     #[ignore = "requires a published stable release and its reviewed public key, version and SHA-256"]
     fn preview_folder_install() {
-        let (game, mods) = game("preview-folder");
-        let http = Http::live();
+        let dir = temp_dir("FClient-Test");
+        let mods = targets::picked_folder(&dir).unwrap();
+        let target = Target::Folder { mods: mods.clone() };
         for _ in 0..2 {
-            let client = install_mods(&http, &game, &mods, &|msg| println!("{msg}")).unwrap();
-            assert!(!client.offline);
+            let result = run(&target, 4, &|msg| println!("{msg}")).unwrap();
+            assert!(matches!(result.handoff, Handoff::Manual));
+            assert!(result.note.is_none(), "{:?}", result.note);
+            assert!(find_installed(&mods, "fabric-api").is_some());
+            assert!(find_installed(&mods, "sodium").is_some());
             assert_eq!(sha(&mods.join("FClient-1.0.0.jar")), "c8f22e5eb7ce68f40ee008e832f16be92f0133024d79c8616c1da9e68ec296f5");
         }
     }
@@ -2136,7 +2140,7 @@ pub(crate) mod tests {
         let pack = run(Target::ModrinthNew);
         assert_eq!(pack.handoff, Handoff::Failed);
         assert_eq!(pack.pack_folder, Some(state.join("new-profile")));
-        assert!(pack.next_step.contains("import") && pack.next_step.contains("FClient 1.0 (26.3).mrpack"));
+        assert!(pack.next_step.contains("import") && pack.next_step.contains("FClient Preview (26.3).mrpack"));
         assert!(state.join("new-profile").join(format!("{}.mrpack", STABLE.new_profile)).is_file());
         assert_eq!(fs::read_dir(&profiles).unwrap().count(), 1, "the Modrinth App makes its own profile folder");
         let custom = root.join("any folder");
