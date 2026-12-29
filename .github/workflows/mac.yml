@@ -1,4 +1,4 @@
-name: Mac preview build
+name: Mac preview Intel host
 on:
   push:
     branches: [preview-build-v11]
@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   mac:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -27,7 +27,7 @@ jobs:
           FCLIENT_VERIFY_JAR: ${{ github.workspace }}/FClient-1.0.0.jar
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: mac-preview
+          name: mac-preview-intel
           path: launcher/dist/*
           retention-days: 3
       - run: cd launcher && cargo test --locked
