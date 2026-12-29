@@ -1,0 +1,33 @@
+name: Mac preview build
+on:
+  push:
+    branches: [preview-build-v11]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          cd launcher
+          bash packaging/macos/package.sh
+        env:
+          FCLIENT_RELEASE_PUBLIC_KEY: "cd402fdfade2374db4d228caa3c64b2283a6931bb79daa526ad7a243f01380b3"
+          FCLIENT_MINIMUM_RELEASE: "1.0.0"
+          FCLIENT_VERIFY_JAR: ${{ github.workspace }}/FClient-1.0.0.jar
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mac-preview
+          path: launcher/dist/*
+          retention-days: 3
+      - run: cd launcher && cargo test --locked
