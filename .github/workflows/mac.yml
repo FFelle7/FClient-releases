@@ -29,5 +29,8 @@ jobs:
           export FCLIENT_MINIMUM_RELEASE=1.0.0 FCLIENT_CHANNEL=stable
           export FCLIENT_EXPECTED_VERSION=1.0.0 FCLIENT_EXPECTED_SHA256=46f09de391d4497c51f869ae656daf2d32516e63cbbde7103eab8af21a2ed2f8
           rustup toolchain install 1.100.1 --profile minimal
+          curl -sS -D headers -o latest.json https://api.github.com/repos/FFelle7/FClient-releases/releases/latest
+          grep -iE '^HTTP|^x-ratelimit-' headers || true
+          python3 -c 'import json; d=json.load(open("latest.json"));print(d.get("message",d.get("tag_name")))'
           cargo +1.100.1 test --locked -- --ignored --exact install::tests::published_stable_install_matches_reviewed_jar | tee "$RUNNER_TEMP/test.log"
           grep '1 passed' "$RUNNER_TEMP/test.log"
